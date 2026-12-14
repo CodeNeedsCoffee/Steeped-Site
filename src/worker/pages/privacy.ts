@@ -1,4 +1,4 @@
-const LAST_UPDATED = "August 10, 2026";
+const LAST_UPDATED = "December 14, 2026";
 
 export function renderPrivacyPage(): string {
   return `<!doctype html>
@@ -126,6 +126,8 @@ export function renderPrivacyPage(): string {
         (Keychain on iOS, Keystore on Android)</li>
       <li>A local cache of your library metadata, listening progress, and settings, in an on-device
         database</li>
+      <li>Your listening and reading streak and the reading time it is built from, which are recorded
+        only on your device</li>
       <li>Any audiobooks, e-books, comics, or podcast episodes you choose to download for offline use</li>
       <li>A local debug log of app activity (connection issues, sync failures), used only to help
         troubleshoot problems on your own device — this log stays on your device and is never
@@ -137,17 +139,46 @@ export function renderPrivacyPage(): string {
       retrieve, modify, or delete it on your behalf — that's between you and the server you connect to.
     </p>
 
+    <h2>Device Permissions</h2>
+    <p>Steeped asks for these only when you turn on the feature that needs them, and explains why first:</p>
+    <ul>
+      <li><strong>Speech recognition (iOS) or microphone (Android)</strong>, for the optional "Precise"
+        mode of linked books. Steeped runs your device's own speech recognizer over a few seconds of an
+        audiobook you have downloaded, to find the matching place in the ebook. It does not record from
+        the microphone; Android requires that permission for its on-device recognizer even when the
+        audio comes from a file. The audio and the recognized text stay on your device.</li>
+      <li><strong>Notifications</strong>, for the optional daily streak reminder. The reminder is
+        scheduled and shown by your device; no push service or server is involved.</li>
+    </ul>
+    <p>
+      On Android, Steeped can also open the system's battery optimization settings so you can exempt it
+      and keep audio playing while the phone is locked. Steeped does not change that setting itself.
+    </p>
+
+    <h2>App Updates</h2>
+    <p>
+      Steeped can receive small updates without a new store download, through
+      <a href="https://shorebird.dev/" target="_blank" rel="noopener">Shorebird</a>. To check for an
+      update, the app sends Shorebird the app's version and update number, the update channel, the
+      device platform and processor type, and a random identifier generated on the device for this
+      installation. Like any internet request, it also reveals the device's IP address to Shorebird. The
+      identifier is not linked to you, your account, your server or your library, and nothing about your
+      books or listening is sent.
+    </p>
+
     <h2>What We Don't Do</h2>
     <ul>
       <li>We don't operate any servers that receive or store your data</li>
       <li>We don't use analytics, advertising, or crash-reporting SDKs</li>
-      <li>We don't sell, share, or transmit your data to any third party</li>
+      <li>We don't sell, share, or transmit your personal data to any third party (the update check
+        above sends only the details it lists)</li>
       <li>We don't track you across apps or websites</li>
     </ul>
 
     <h2>Third-Party Services</h2>
     <p>
-      Steeped connects only to the Audiobookshelf server address you configure. If that server integrates
+      Apart from the update check described above, Steeped connects only to the Audiobookshelf server
+      address you configure. If that server integrates
       with other services on your behalf (for example, podcast RSS feeds it subscribes to), those
       connections are made by your server, not by Steeped, and are governed by however you've configured
       that server. Platform features like Android Auto and CarPlay interact with your device's operating
