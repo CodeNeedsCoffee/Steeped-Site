@@ -1,4 +1,4 @@
-const LAST_UPDATED = "December 14, 2026";
+const LAST_UPDATED = "December 22, 2026";
 
 export function renderPrivacyPage(): string {
   return `<!doctype html>
@@ -102,10 +102,10 @@ export function renderPrivacyPage(): string {
     </p>
 
     <div class="note">
-      The short version: Steeped doesn't have its own backend and doesn't operate any servers. It's a
-      client that talks directly to a self-hosted Audiobookshelf server that you provide the address for —
-      typically one you or someone you trust runs. We don't collect, see, or store your library, listening
-      data, or account information on any server we control, because no such server exists.
+      The short version: with an Audiobookshelf server, Steeped talks only to the server whose address you
+      give it, and we don't collect or see your library, listening or login. With a Percolate server, you have
+      an account, and the data described under <a href="#percolate">Percolate accounts</a> is stored by
+      whoever runs that server.
     </div>
 
     <h2>Information You Provide</h2>
@@ -148,11 +148,45 @@ export function renderPrivacyPage(): string {
         the microphone; Android requires that permission for its on-device recognizer even when the
         audio comes from a file. The audio and the recognized text stay on your device.</li>
       <li><strong>Notifications</strong>, for the optional daily streak reminder. The reminder is
-        scheduled and shown by your device; no push service or server is involved.</li>
+        scheduled and shown by your device; no push service or server is involved. Percolate notifications are
+        separate, off until you choose them, and sent through a push service.</li>
     </ul>
     <p>
       On Android, Steeped can also open the system's battery optimization settings so you can exempt it
       and keep audio playing while the phone is locked. Steeped does not change that setting itself.
+    </p>
+
+    <h2 id="percolate">Percolate Accounts</h2>
+    <p>
+      Steeped can also connect to a Percolate server, an invite-only library service. We run one such server,
+      and others can run their own; whoever runs the server you join holds your data and is responsible for it.
+      This section applies only if you use Percolate.
+    </p>
+    <p>The server stores, linked to your account, to make the features you use work:</p>
+    <ul>
+      <li>Your email address (to send sign-in codes), username, display name, and two-step sign-in setting</li>
+      <li>Books and files you upload, and your shelves, wish lists and sharing choices</li>
+      <li>Your listening and reading positions, history, statistics and goals</li>
+      <li>Bookmarks, highlights, notes, ratings, reviews, and posts and chat messages you send to others</li>
+      <li>Your friends, circles and invitations, and a Kindle email address or e-reader login if you set one up</li>
+      <li>If you turn on a notification: an address for your device from Firebase Cloud Messaging, and whether
+        it is an iPhone or an Android phone</li>
+    </ul>
+    <p>
+      Other members see only what you share with them, and what a feature shows by its nature, such as a chat
+      you take part in. None of this data is sold or used for advertising or tracking.
+    </p>
+    <p>Services that handle some of it for the server we run:</p>
+    <ul>
+      <li>Supabase hosts the database and sign-in</li>
+      <li>An email provider delivers sign-in codes, and books you send to a Kindle</li>
+      <li>Google Firebase Cloud Messaging, and Apple's push service on iPhone, deliver notifications, whose text
+        can include the name of a person or circle</li>
+      <li>Open Library receives a book's title and author when an uploader or administrator looks up its details</li>
+    </ul>
+    <p>
+      You can download your data, erase your listening history, or delete your account in the app. See
+      <a href="/delete-account">deleting your account</a>.
     </p>
 
     <h2>App Updates</h2>
@@ -168,7 +202,7 @@ export function renderPrivacyPage(): string {
 
     <h2>What We Don't Do</h2>
     <ul>
-      <li>We don't operate any servers that receive or store your data</li>
+      <li>We don't receive or store any data from your Audiobookshelf server</li>
       <li>We don't use analytics, advertising, or crash-reporting SDKs</li>
       <li>We don't sell, share, or transmit your personal data to any third party (the update check
         above sends only the details it lists)</li>
@@ -177,8 +211,8 @@ export function renderPrivacyPage(): string {
 
     <h2>Third-Party Services</h2>
     <p>
-      Apart from the update check described above, Steeped connects only to the Audiobookshelf server
-      address you configure. If that server integrates
+      Apart from the update check described above and, for Percolate, the services listed under
+      <a href="#percolate">Percolate accounts</a>, Steeped connects only to the server address you configure. If that server integrates
       with other services on your behalf (for example, podcast RSS feeds it subscribes to), those
       connections are made by your server, not by Steeped, and are governed by however you've configured
       that server. Platform features like Android Auto and CarPlay interact with your device's operating
@@ -187,9 +221,11 @@ export function renderPrivacyPage(): string {
 
     <h2>Children's Privacy</h2>
     <p>
-      Steeped is not directed at children under 13, and we do not knowingly collect personal information
-      from children. Because Steeped has no backend of its own, it has no mechanism to collect such
-      information in the first place.
+      Steeped is not directed at children under 13. On a Percolate server, a parent or guardian can set up a
+      child account for someone in their care. It has no email address of its own; the server stores its name,
+      what it listens to and reads, and the limits the guardian sets. The guardian can see it and delete it,
+      and deleting the guardian's account deletes it too. Social features stay off unless the guardian allows
+      them.
     </p>
 
     <h2>Changes to This Policy</h2>
