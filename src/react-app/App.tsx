@@ -75,8 +75,27 @@ const FEATURES = [
     body: "Jump straight to a chapter or drop a bookmark mid-scene — find your way back exactly where you left off.",
   },
   {
+    title: "Linked Books & Streaks",
+    body: "Link an audiobook to its ebook to switch between listening and reading, and keep a streak going with an optional daily reminder.",
+  },
+  {
     title: "Make It Yours",
     body: "Swappable UI skins, adjustable playback speed, and a sleep timer that actually turns things off.",
+  },
+];
+
+const PERCOLATE_FEATURES = [
+  {
+    title: "Your Library, Your Server",
+    body: "Audiobooks, ebooks and comics on a server you or someone you know runs. Upload your own, and download for offline listening.",
+  },
+  {
+    title: "Read Together",
+    body: "Add friends, share books, listen together, and join circles that hide spoilers until you catch up.",
+  },
+  {
+    title: "Private by Default",
+    body: "Invite-only accounts, two-step sign-in, child accounts with a guardian, and you can export or delete your data in the app.",
   },
 ];
 
@@ -132,22 +151,26 @@ function App() {
           Get <span className="text-primary">Steeped</span> in your next story
         </h1>
         <p className="text-lg text-default-500 max-w-2xl mb-6">
-          Steeped is an independent, unofficial Flutter client for your own self-hosted{" "}
-          <span className="font-semibold">Audiobookshelf</span> server — built for Android and iOS,
-          with a modern design and swappable skins. It isn't affiliated with or endorsed by the
-          Audiobookshelf team; full credit to that project for the server and API this one talks to.
+          Steeped is an independent app for your own self-hosted{" "}
+          <span className="font-semibold">Audiobookshelf</span> server, with support for{" "}
+          <span className="font-semibold">Percolate</span> on the way. It has a modern design and
+          swappable skins. It isn't affiliated with or endorsed by the Audiobookshelf team; full credit
+          to that project for the server and API it talks to.
         </p>
         <Chip color="secondary" variant="flat" className="mb-8">
-          🚧 In active development
+          On the App Store now · Android in progress
         </Chip>
-        <div className="flex gap-4">
-          <Link href="https://github.com/CodeNeedsCoffee/Steeped">
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link href="https://apps.apple.com/us/app/steeped-modern-audiobooks/id6797693643">
             <Button variant="solid" color="primary">
-              View on GitHub
+              Download on the App Store
             </Button>
           </Link>
-          <Link href="https://www.audiobookshelf.org/">
-            <Button variant="bordered">What's Audiobookshelf?</Button>
+          <Link href="https://testflight.apple.com/join/xESRcEcP">
+            <Button variant="bordered">Join the TestFlight beta</Button>
+          </Link>
+          <Link href="https://github.com/CodeNeedsCoffee/Steeped">
+            <Button variant="light">View on GitHub</Button>
           </Link>
         </div>
       </section>
@@ -169,11 +192,37 @@ function App() {
         </div>
       </section>
 
+      {/* Percolate */}
+      <section className="py-16 px-6 text-center">
+        <h2 className="text-3xl font-bold mb-3">Percolate, Coming Soon</h2>
+        <p className="text-default-500 max-w-2xl mx-auto mb-10">
+          <Link href="https://github.com/CodeNeedsCoffee/Percolate">Percolate</Link> is a self-hosted,
+          open-source library server with social reading. An upcoming version of Steeped connects to it
+          alongside Audiobookshelf.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto text-left">
+          {PERCOLATE_FEATURES.map((feature) => (
+            <Card key={feature.title}>
+              <CardHeader>
+                <h3 className="text-xl font-semibold text-primary">{feature.title}</h3>
+              </CardHeader>
+              <CardBody>
+                <p>{feature.body}</p>
+              </CardBody>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="py-6 text-center border-t border-default-100">
         <p className="text-sm text-default-500">
           © {new Date().getFullYear()} CodeNeedsCoffee — Steeped is an independent, unofficial project,
           not affiliated with Audiobookshelf. Built with ❤️ using Coffee and Code (HeroUI, React, and Vite).
+        </p>
+        <p className="text-sm mt-2 flex justify-center gap-4">
+          <a href="/privacy" className="text-primary">Privacy policy</a>
+          <a href="/delete-account" className="text-primary">Delete your account</a>
         </p>
       </footer>
     </div>
